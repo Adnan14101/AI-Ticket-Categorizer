@@ -30,18 +30,19 @@ The system also generates a confidence score and uses a configurable threshold t
 
 🎯 Project Objective
 
-The primary objective is to build a lightweight text classification system that can:
+The objective is to build a lightweight text classification system that can:
 
 Read incoming support tickets.
-Convert textual information into numerical features.
+Clean and preprocess ticket text.
+Convert text into numerical features.
 Classify tickets into the correct department.
 Evaluate classification performance.
 Analyze incorrect predictions.
 Improve the model using better training data.
 Process new tickets in real time.
-Provide prediction confidence.
+Provide a confidence score.
 Automatically route sufficiently confident tickets.
-Flag uncertain tickets for manual review.
+Send low-confidence tickets for manual review.
 🧩 Problem Statement
 
 Given the text of an incoming support ticket, automatically determine the appropriate department.
@@ -79,7 +80,7 @@ The complete system follows this pipeline:
                  ┌────────┴────────┐
                  │                 │
                  ▼                 ▼
-        Sufficient Confidence   Low Confidence
+        Confidence >= 60%     Confidence < 60%
                  │                 │
                  ▼                 ▼
            AUTO-ROUTED         MANUAL REVIEW
@@ -90,7 +91,7 @@ Data Loading
        ↓
 Data Validation
        ↓
-Feature & Target Separation
+Text Cleaning
        ↓
 Train/Test Split
        ↓
@@ -361,7 +362,10 @@ Output:
 
 Department   : BILLING
 Confidence   : 57.38%
-Routing      : AUTO-ROUTED
+Routing      : MANUAL REVIEW
+
+Because the confidence is below the 60% threshold, the ticket is sent for manual review.
+
 Example 2
 
 Input:
@@ -372,10 +376,13 @@ Output:
 
 Department   : TECHNICAL
 Confidence   : 50.03%
-Routing      : AUTO-ROUTED
+Routing      : MANUAL REVIEW
+
+Again, the confidence is below 60%, so the system does not automatically route the ticket.
+
 🚦 Confidence-Based Routing
 
-The system uses a confidence threshold to determine whether a ticket should be automatically routed or sent for manual review.
+The assessment requires low-confidence predictions to be sent for human review.
 
 The current demonstration threshold is:
 
@@ -383,11 +390,11 @@ The current demonstration threshold is:
 
 Routing logic:
 
-Confidence >= 40%
+Confidence >= 60%
         ↓
    AUTO-ROUTED
 
-Confidence < 40%
+Confidence < 60%
         ↓
   MANUAL REVIEW
 Example
@@ -408,21 +415,63 @@ Routing:
 
 MANUAL REVIEW
 
-This approach provides a basic safeguard against automatically routing low-confidence predictions.
+This provides a basic safeguard against automatically routing uncertain predictions.
 
-Production Note: The 40% threshold is a demonstration value for this small assessment dataset. In a production environment, the threshold should be selected using validation data, confidence calibration, and the business cost of incorrect routing versus manual review.
+Production Note: The 60% threshold is a demonstration value for this small assessment dataset. In a production environment, the threshold should be selected using validation data, confidence calibration, and the business cost of incorrect routing versus manual review.
 
 🧪 Real-Time Prediction Examples
 
-The model was tested with tickets similar to the assessment examples.
+The model was tested with new tickets similar to the assessment examples.
 
-Ticket	Predicted Department	Result
-invoice not received	BILLING	✅ Correct
-app crashes on login	TECHNICAL	✅ Correct
-leave balance query	HR	✅ Correct
-where can I find the support center	GENERAL	✅ Correct
-My payment was charged twice	BILLING	✅ Correct
-I cannot login to my account	TECHNICAL	✅ Correct
+Ticket	Predicted Department	Routing
+I have not received my monthly invoice	BILLING	Confidence-based
+The mobile application keeps crashing when I try to login	TECHNICAL	Confidence-based
+How can I check my remaining annual leave?	HR	Confidence-based
+Where can I find the company support contact details?	GENERAL	Confidence-based
+My credit card was charged twice for the same subscription	BILLING	Confidence-based
+I urgently need help because the application is not working	TECHNICAL	Confidence-based
+
+The exact routing decision is determined by the model's predicted probability and the 60% confidence threshold.
+
+🧩 Edge-Case Handling
+
+Not every incoming ticket will clearly belong to one department.
+
+For example:
+
+"I need help with something"
+
+may not provide enough information for a reliable classification.
+
+To handle this, the system checks the highest predicted probability.
+
+If confidence >= 60%
+    → AUTO-ROUTED
+
+If confidence < 60%
+    → MANUAL REVIEW
+
+This creates a simple human-in-the-loop fallback mechanism.
+
+Instead of blindly routing every prediction, uncertain tickets can be reviewed by a human agent.
+
+🧠 Model Choice Reasoning
+
+The assessment specifically allows Naive Bayes or Logistic Regression.
+
+Logistic Regression was selected because it is a strong and interpretable baseline for sparse TF-IDF text features.
+
+It is particularly suitable here because:
+
+Support ticket text is converted into high-dimensional sparse TF-IDF vectors.
+Logistic Regression handles sparse numerical features efficiently.
+It supports multi-class classification.
+It provides class probability estimates.
+The model is computationally lightweight.
+Predictions can be generated quickly for real-time ticket queues.
+
+Naive Bayes would also be a suitable alternative and could be evaluated in future iterations.
+
 🛠️ Technologies Used
 Programming
 Python
@@ -440,30 +489,21 @@ Development
 Jupyter Notebook
 VS Code
 Python Virtual Environment
-📁 Recommended Project Structure
-AI_Ticket_Categorizer/
+📁 Project Structure
+AI-Ticket-Categorizer/
 │
-├── data/
-│   └── tickets.csv
-│
-├── notebooks/
-│   └── AI_Ticket_Categorizer_Fobes_Assessment.ipynb
-│
+├── ticket_categorizer.ipynb
+├── tickets.csv
 ├── README.md
-│
 ├── requirements.txt
-│
 └── .gitignore
-
-The exact folder structure can be adjusted to match the repository implementation.
-
 🚀 Installation and Setup
 1. Clone the Repository
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Adnan14101/AI-Ticket-Categorizer.git
 
 Navigate into the project:
 
-cd AI_Ticket_Categorizer
+cd AI-Ticket-Categorizer
 2. Create a Virtual Environment
 
 Python 3.11 is recommended.
@@ -479,9 +519,9 @@ pip install -r requirements.txt
 4. Start Jupyter Notebook
 jupyter notebook
 
-Open the project notebook:
+Open:
 
-AI_Ticket_Categorizer_Fobes_Assessment.ipynb
+ticket_categorizer.ipynb
 
 Run the notebook from top to bottom.
 
@@ -497,22 +537,18 @@ seaborn
 jupyter
 ipykernel
 
-A requirements.txt file can contain:
+These dependencies are also available in:
 
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-jupyter
-ipykernel
+requirements.txt
 💻 Usage
 
-After running the notebook and training the model, a new ticket can be classified using the prediction function.
+After running the notebook and training the model, a new ticket can be classified using the prediction workflow.
 
 Example:
 
-predict_ticket("My payment was charged twice")
+ticket = "My payment was charged twice"
+
+The system processes the text through the trained TF-IDF vectorizer and Logistic Regression classifier.
 
 Example output:
 
@@ -522,41 +558,28 @@ LIVE TICKET ROUTING
 Ticket       : My payment was charged twice
 Department   : BILLING
 Confidence   : 57.38%
-Routing      : AUTO-ROUTED
+Routing      : MANUAL REVIEW
 ============================================================
 
-The notebook also supports interactive ticket entry:
+Because the confidence is below 60%, the system sends the ticket for manual review.
 
-ticket = input("Enter a support ticket: ")
-
-predict_ticket(ticket)
-
-This allows a user to enter a new support ticket and receive an immediate prediction.
-
-🧠 Key Concepts Demonstrated
-
-This project demonstrates practical knowledge of:
-
-Natural Language Processing
-Text classification
-TF-IDF feature engineering
-Unigrams and bigrams
-Supervised machine learning
-Logistic Regression
-Multi-class classification
-Train/test splitting
-Stratified sampling
-Model evaluation
-Accuracy
-Precision
-Recall
-F1-score
-Confusion matrix
-Error analysis
-Dataset improvement
-Probability-based prediction
-Real-time inference
-Confidence-based routing
+🎯 Assessment Requirements Covered
+Assessment Requirement	Implementation
+Text preprocessing	TF-IDF preprocessing with lowercase and stopword removal
+Feature representation	TF-IDF with unigrams and bigrams
+Model	Logistic Regression
+Model reasoning	Explained suitability for sparse text features
+Accuracy	91.67%
+Precision / Recall / F1	Classification report
+Confusion Matrix	Included in notebook
+Real-time prediction	New ticket classification
+At least 5 new tickets	6 new tickets tested
+Confidence score	Probability-based confidence
+Human review threshold	60%
+Edge-case handling	Low-confidence manual review
+Error analysis	Initial prediction errors analyzed
+Dataset improvement	80 → 120 tickets
+Reflection	Included in notebook
 📚 Learning and Problem-Solving Approach
 
 One of the key aspects of this project was not simply training a model once, but following an iterative machine learning workflow.
@@ -596,11 +619,11 @@ A production-ready system could be extended in several ways.
 
 Train the model using thousands or millions of historical support tickets.
 
-2. Advanced NLP Models
+2. Model Comparison
 
 Compare the current Logistic Regression approach with:
 
-Naive Bayes
+Multinomial Naive Bayes
 Linear SVM
 Random Forest
 Gradient Boosting
@@ -668,6 +691,20 @@ Incorrect routing rate
 
 Tickets manually corrected by support staff could be added back into the training dataset for periodic model retraining.
 
+10. Priority Tagging
+
+A simple priority classifier could be added to identify urgent tickets using keywords such as:
+
+urgent
+down
+not working
+critical
+immediately
+
+This would allow the system to produce both:
+
+Department → TECHNICAL
+Priority   → URGENT
 ⚠️ Limitations
 
 This project uses a small, manually created dummy dataset for demonstration and assessment purposes.
@@ -724,6 +761,10 @@ A possible production architecture could look like:
 
 This architecture could eventually support real-time enterprise ticket triage.
 
+📝 Reflection
+
+With more data and time, I would train the model on a larger and more diverse collection of real-world support tickets to improve generalization. I would compare Logistic Regression with Multinomial Naive Bayes and transformer-based NLP models such as BERT. I would also perform hyperparameter tuning and confidence calibration to make the routing threshold more reliable. Finally, I would deploy the classifier through a simple Streamlit interface or REST API for real-time ticket routing.
+
 🏁 Conclusion
 
 The Auto Email / Ticket Categorizer demonstrates how Natural Language Processing and machine learning can be used to automate support-ticket triage.
@@ -731,7 +772,8 @@ The Auto Email / Ticket Categorizer demonstrates how Natural Language Processing
 The final system:
 
 Processes textual support tickets.
-Converts text into TF-IDF features.
+Cleans and vectorizes text using TF-IDF.
+Uses unigram and bigram features.
 Uses Logistic Regression for classification.
 Supports four departments.
 Achieves 91.67% test accuracy on the final assessment dataset.
@@ -740,9 +782,10 @@ Demonstrates iterative dataset improvement.
 Supports real-time prediction.
 Generates confidence scores.
 Automatically routes sufficiently confident tickets.
-Flags lower-confidence predictions for manual review.
+Sends low-confidence predictions below 60% for manual review.
+Includes an assessment-oriented reflection and future improvement plan.
 
-The project provides a foundation that can be extended into a production-grade intelligent helpdesk routing system.
+The project provides a practical foundation that can be extended into a production-grade intelligent helpdesk routing system.
 
 👨‍💻 Author
 Adnan Ahamad
