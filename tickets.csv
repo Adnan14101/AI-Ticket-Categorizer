@@ -1,0 +1,121 @@
+ticket_id,ticket_text,department
+TCK-1001,I have not received my invoice,BILLING
+TCK-1002,My payment was charged twice,BILLING
+TCK-1003,I need help with my billing statement,BILLING
+TCK-1004,Why was I charged an extra amount,BILLING
+TCK-1005,My credit card payment failed,BILLING
+TCK-1006,The invoice amount is incorrect,BILLING
+TCK-1007,I need a copy of my invoice,BILLING
+TCK-1008,My subscription payment is missing,BILLING
+TCK-1009,There is an unexpected charge on my account,BILLING
+TCK-1010,Can you explain this charge on my bill,BILLING
+TCK-1011,I want to update my billing information,BILLING
+TCK-1012,My payment has not been processed,BILLING
+TCK-1013,The invoice has the wrong amount,BILLING
+TCK-1014,How can I download my invoice,BILLING
+TCK-1015,I was billed after cancelling my subscription,BILLING
+TCK-1016,My refund has not appeared,BILLING
+TCK-1017,Can I change my payment method,BILLING
+TCK-1018,Why is my monthly bill higher,BILLING
+TCK-1019,I need help with a refund,BILLING
+TCK-1020,Payment was deducted from my account,BILLING
+TCK-1021,The application crashes when I login,TECHNICAL
+TCK-1022,I cannot login to the application,TECHNICAL
+TCK-1023,The app keeps crashing,TECHNICAL
+TCK-1024,I forgot my password and cannot sign in,TECHNICAL
+TCK-1025,The website is not loading,TECHNICAL
+TCK-1026,I am getting an error message,TECHNICAL
+TCK-1027,The application is very slow,TECHNICAL
+TCK-1028,My account login is not working,TECHNICAL
+TCK-1029,The mobile app stopped working,TECHNICAL
+TCK-1030,I cannot reset my password,TECHNICAL
+TCK-1031,The website shows a blank screen,TECHNICAL
+TCK-1032,The system is giving me an error,TECHNICAL
+TCK-1033,I am unable to upload a file,TECHNICAL
+TCK-1034,The application freezes after login,TECHNICAL
+TCK-1035,The dashboard is not opening,TECHNICAL
+TCK-1036,I cannot access my account,TECHNICAL
+TCK-1037,The app is not responding,TECHNICAL
+TCK-1038,There is a technical issue with my account,TECHNICAL
+TCK-1039,The login page keeps showing an error,TECHNICAL
+TCK-1040,My application stopped responding,TECHNICAL
+TCK-1041,How many leaves do I have remaining,HR
+TCK-1042,I want to check my leave balance,HR
+TCK-1043,How can I apply for leave,HR
+TCK-1044,I need to update my employee information,HR
+TCK-1045,I have a question about my salary,HR
+TCK-1046,Where can I download my payslip,HR
+TCK-1047,I need my employment certificate,HR
+TCK-1048,How do I update my bank details,HR
+TCK-1049,I want to know about the company leave policy,HR
+TCK-1050,Can I carry forward my unused leaves,HR
+TCK-1051,I need help with my attendance record,HR
+TCK-1052,My payslip is not available,HR
+TCK-1053,How can I change my personal details,HR
+TCK-1054,I have a question about my benefits,HR
+TCK-1055,How many sick leaves can I take,HR
+TCK-1056,I need information about maternity leave,HR
+TCK-1057,My attendance is incorrect,HR
+TCK-1058,How can I request a salary certificate,HR
+TCK-1059,I want to know my remaining vacation days,HR
+TCK-1060,I need help with my HR profile,HR
+TCK-1061,What are the office working hours,GENERAL
+TCK-1062,Where is the company office located,GENERAL
+TCK-1063,How can I contact customer support,GENERAL
+TCK-1064,I need general information about the company,GENERAL
+TCK-1065,Where can I find the company policies,GENERAL
+TCK-1066,What time does the office open,GENERAL
+TCK-1067,Can you provide the support contact number,GENERAL
+TCK-1068,Where can I find the help center,GENERAL
+TCK-1069,I need information about your services,GENERAL
+TCK-1070,How can I contact the support team,GENERAL
+TCK-1071,Where is the nearest office,GENERAL
+TCK-1072,What services does your company provide,GENERAL
+TCK-1073,I need help finding information on the website,GENERAL
+TCK-1074,Can you tell me about your company,GENERAL
+TCK-1075,Where can I find the user guide,GENERAL
+TCK-1076,How do I contact your team,GENERAL
+TCK-1077,I need general assistance,GENERAL
+TCK-1078,Where can I find frequently asked questions,GENERAL
+TCK-1079,Can you provide more information about your services,GENERAL
+TCK-1080,I have a general question,GENERAL
+TCK-1081,I cannot find my latest invoice,BILLING
+TCK-1082,My account was charged for the wrong plan,BILLING
+TCK-1083,Please send me my payment receipt,BILLING
+TCK-1084,Why did my subscription renew,BILLING
+TCK-1085,I need to change my card details,BILLING
+TCK-1086,My refund is still pending,BILLING
+TCK-1087,The payment amount on my invoice is wrong,BILLING
+TCK-1088,I was charged a subscription fee,BILLING
+TCK-1089,Can I get an invoice for my purchase,BILLING
+TCK-1090,My payment was declined,BILLING
+TCK-1091,The mobile application crashes on startup,TECHNICAL
+TCK-1092,I cannot open the dashboard,TECHNICAL
+TCK-1093,The login page is not responding,TECHNICAL
+TCK-1094,I am unable to sign into my account,TECHNICAL
+TCK-1095,The website keeps showing an error,TECHNICAL
+TCK-1096,My password reset link is not working,TECHNICAL
+TCK-1097,The application has stopped working,TECHNICAL
+TCK-1098,I cannot upload documents to the application,TECHNICAL
+TCK-1099,The system is displaying an error code,TECHNICAL
+TCK-1100,The app freezes when I try to login,TECHNICAL
+TCK-1101,How can I check my available leave balance,HR
+TCK-1102,I need to apply for annual leave,HR
+TCK-1103,Where can I get my salary slip,HR
+TCK-1104,My employee details need to be updated,HR
+TCK-1105,I need a copy of my employment letter,HR
+TCK-1106,How do I update my employee bank information,HR
+TCK-1107,My attendance record needs correction,HR
+TCK-1108,What is the policy for unused leave,HR
+TCK-1109,I need information about employee benefits,HR
+TCK-1110,Can I request a salary certificate,HR
+TCK-1111,What are the company's business hours,GENERAL
+TCK-1112,How do I reach customer service,GENERAL
+TCK-1113,Where can I read the frequently asked questions,GENERAL
+TCK-1114,Where can I find information about your services,GENERAL
+TCK-1115,Can you tell me where your office is located,GENERAL
+TCK-1116,Where can I find the support center,GENERAL
+TCK-1117,I need general information about the organization,GENERAL
+TCK-1118,How can I contact your customer support team,GENERAL
+TCK-1119,Where can I find the company user guide,GENERAL
+TCK-1120,I have a general question about your services,GENERAL
