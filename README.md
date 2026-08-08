@@ -379,7 +379,7 @@ The system uses a confidence threshold to determine whether a ticket should be a
 
 The current demonstration threshold is:
 
-40%
+60%
 
 Routing logic:
 
